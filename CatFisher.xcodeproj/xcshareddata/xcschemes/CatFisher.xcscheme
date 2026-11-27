@@ -15,7 +15,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "000000000000000000000001"
+               BlueprintIdentifier = "A00000000000000000000003"
                BuildableName = "CatFisher.app"
                BlueprintName = "CatFisher"
                ReferencedContainer = "container:CatFisher.xcodeproj">
