@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Кот Рыболов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#102c42;color:white;display:flex;justify-content:center;min-height:100vh}
+main{width:min(100%,520px);padding:16px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;justify-content:space-between;gap:8px}.stat{background:#ffffff18;border:1px solid #ffffff25;border-radius:14px;padding:10px 13px;font-weight:700}
+#arena{height:min(64vh,560px);min-height:360px;position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(#82d9f5 0%,#d7f7e9 66%,#42b7a4 66%,#13736e 100%);touch-action:none}
+canvas{width:100%;height:100%;display:block}
+#overlay{position:absolute;inset:0;background:#102c42bb;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.panel{max-width:320px}.panel .cat{font-size:76px}.panel h1{font-size:30px;margin:8px 0}.panel p{line-height:1.5;color:#e3f6ff}
+button{border:0;border-radius:14px;padding:14px 22px;font-size:17px;font-weight:800;background:#ffca55;color:#36230a}
+.controls{display:flex;gap:12px}.controls button{flex:1;font-size:24px;background:#ffffff20;color:white;border:1px solid #ffffff35;touch-action:none}
+.hint{text-align:center;color:#c5e1ec;font-size:13px;margin:0}
+</style>
+</head>
+<body><main>
+<header><div class="stat">🐟 Очки: <span id="score">0</span></div><div class="stat">🏆 Рекорд: <span id="best">0</span></div><div class="stat">❤️ <span id="lives">3</span></div></header>
+<div id="arena"><canvas id="game"></canvas><div id="overlay"><div class="panel"><div class="cat">🐱</div><h1 id="title">Кот Рыболов</h1><p id="desc">Лови рыбок 🐟 и уворачивайся от бомб 💣!<br>У тебя три жизни.</p><button id="start">Начать игру ▶</button></div></div></div>
+<div class="controls"><button id="left" aria-label="Влево">⬅️</button><button id="right" aria-label="Вправо">➡️</button></div>
+<p class="hint">Двигай кота кнопками или проводи пальцем по игровому полю.</p>
+</main>
+<script>
+(()=>{const c=document.querySelector('#game'),ctx=c.getContext('2d'),arena=document.querySelector('#arena'),ov=document.querySelector('#overlay');
+const $=s=>document.querySelector(s);let w,h,dpr,px=0,score=0,lives=3,best=0,things=[],active=false,last=0,spawn=0,raf=0,keys={};
+try{best=+(localStorage.getItem('catFisherBest')||0)}catch(e){}$('#best').textContent=best;
+function size(){let r=arena.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);px=px||w/2;px=Math.max(25,Math.min(w-25,px));draw()}
+function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<5;i++){ctx.fillStyle='#ffffff45';ctx.beginPath();ctx.arc((i*103+27)%w,35+(i%3)*36,12,0,7);ctx.fill()}ctx.textAlign='center';ctx.font='44px sans-serif';ctx.fillText('🐱',px,h-48);ctx.font='34px sans-serif';things.forEach(o=>ctx.fillText(o.kind==='fish'?'🐟':'💣',o.x,o.y));}
+function finish(){active=false;cancelAnimationFrame(raf);if(score>best){best=score;$('#best').textContent=best;try{localStorage.setItem('catFisherBest',best)}catch(e){}}$('#title').textContent='Игра окончена!';$('#desc').innerHTML='Кот поймал '+score+' рыбок!<br>🏆 Рекорд: '+best;$('#start').textContent='Играть снова 🔄';ov.style.display='flex'}
+function frame(t){if(!active)return;let dt=Math.min((t-last)/16.67,2);last=t;if(keys.l)px-=5.5*dt;if(keys.r)px+=5.5*dt;px=Math.max(25,Math.min(w-25,px));spawn+=dt;if(spawn>Math.max(19,53-score*.3)){spawn=0;things.push({x:25+Math.random()*(w-50),y:-25,kind:Math.random()<Math.min(.36,.16+score*.002)?'bomb':'fish',speed:2.2+Math.random()*1.5+score*.025})}
+for(let i=things.length-1;i>=0;i--){let o=things[i];o.y+=o.speed*dt;if(o.y>h-80&&o.y<h-20&&Math.abs(o.x-px)<38){if(o.kind==='fish'){score++;$('#score').textContent=score}else{lives--;$('#lives').textContent=lives}things.splice(i,1);if(lives<=0){finish();return}}else if(o.y>h+30)things.splice(i,1)}draw();raf=requestAnimationFrame(frame)}
+function begin(){cancelAnimationFrame(raf);score=0;lives=3;things=[];spawn=0;px=w/2;$('#score').textContent=0;$('#lives').textContent=3;ov.style.display='none';active=true;last=performance.now();raf=requestAnimationFrame(frame)}
+$('#start').addEventListener('click',begin);
+function bind(id,k){let b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;b.setPointerCapture?.(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))}
+bind('#left','l');bind('#right','r');
+c.addEventListener('pointerdown',e=>{if(active){let r=c.getBoundingClientRect();px=e.clientX-r.left}});
+c.addEventListener('pointermove',e=>{if(active&&e.buttons){let r=c.getBoundingClientRect();px=e.clientX-r.left}});
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')keys.l=true;if(e.key==='ArrowRight')keys.r=true});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft')keys.l=false;if(e.key==='ArrowRight')keys.r=false});
+window.addEventListener('resize',size);size();
+})();
+</script></body></html>
