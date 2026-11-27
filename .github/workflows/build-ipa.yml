@@ -14,8 +14,7 @@ jobs:
 
       - name: Build unsigned iOS app
         run: |
-          xcodebuild \
-            -project CatFisher.xcodeproj \
+          xcodebuild -project CatFisher/CatFisher.xcodeproj\
             -scheme CatFisher \
             -configuration Release \
             -sdk iphoneos \
