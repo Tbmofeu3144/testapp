@@ -23,14 +23,9 @@
          </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
-   <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher">
-   </TestAction>
-   <LaunchAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher">
-   </LaunchAction>
-   <ProfileAction buildConfiguration = "Release" shouldUseLaunchSchemeArgsEnv = "YES">
-   </ProfileAction>
-   <AnalyzeAction buildConfiguration = "Debug">
-   </AnalyzeAction>
-   <ArchiveAction buildConfiguration = "Release" revealArchiveInOrganizer = "YES">
-   </ArchiveAction>
+   <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher"/>
+   <LaunchAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher"/>
+   <ProfileAction buildConfiguration = "Release"/>
+   <AnalyzeAction buildConfiguration = "Debug"/>
+   <ArchiveAction buildConfiguration = "Release"/>
 </Scheme>
