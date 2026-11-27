@@ -4,7 +4,7 @@
  classes = {};
  objectVersion = 56;
  objects = {
-  A00000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsIn parallel = 1; LastUpgradeCheck = 1600;}; buildConfigurationList = A00000000000000000000008; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = A00000000000000000000002; productRefGroup = A00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000003,);};
+  A00000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel= 1; LastUpgradeCheck = 1600;}; buildConfigurationList = A00000000000000000000008; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = A00000000000000000000002; productRefGroup = A00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000003,);};
   A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000005, A00000000000000000000006, A00000000000000000000004,); sourceTree = "<group>";};
   A00000000000000000000003 = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000009; buildPhases = (A0000000000000000000000A, A0000000000000000000000B, A0000000000000000000000C,); buildRules = (); dependencies = (); name = CatFisher; productName = CatFisher; productReference = A00000000000000000000007; productType = "com.apple.product-type.application";};
   A00000000000000000000004 = {isa = PBXGroup; children = (A00000000000000000000007,); name = Products; sourceTree = "<group>";};
